@@ -1,0 +1,52 @@
+name: publish
+
+# Claude routine 이 주 1회(일요일) briefings/YYYY-MM-DD.html 을 커밋하면 그걸 텔레그램으로 보낸다.
+# push 트리거가 주 경로이고, cron 은 안전망이다
+# (routine 이 claude/* 브랜치로 push 하도록 설정된 경우 main push 트리거가 안 뜬다).
+on:
+  push:
+    branches: [main]
+    paths: ['briefings/**']
+  schedule:
+    - cron: '0 1 * * 0'    # 매주 일요일 KST 10:00 — 주간 routine(일요일 09:30 시작) 이 끝났을 시각
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ai-news-bot-state
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Send briefing
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python publish.py
+
+      - name: Commit state
+        run: |
+          if [ -z "$(git status --porcelain state.json)" ]; then
+            echo "state 변경 없음"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state.json
+          git commit -m "chore(state): 발송 완료 [skip ci]"
+          for i in 1 2 3; do
+            git push && exit 0
+            echo "push 실패 — rebase 후 재시도 ($i/3)"
+            git pull --rebase --autostash origin main || exit 1
+          done
+          exit 1

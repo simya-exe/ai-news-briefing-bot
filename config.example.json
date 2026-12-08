@@ -1,0 +1,184 @@
+{
+  "bot_token": "REPLACE_WITH_BOT_TOKEN",
+  "chat_id": "REPLACE_WITH_CHAT_ID",
+  "max_items_per_source": 5,
+  "categories": [
+    {
+      "key": "design",
+      "label": "1. AI 디자인 · 비주얼 트렌드"
+    },
+    {
+      "key": "llm",
+      "label": "2. LLM 프론티어"
+    },
+    {
+      "key": "tools",
+      "label": "3. ComfyUI · HF/GitHub 트렌드"
+    }
+  ],
+  "sources": [
+    {
+      "name": "r/StableDiffusion",
+      "category": "design",
+      "type": "rss",
+      "url": "https://www.reddit.com/r/StableDiffusion/top/.rss?t=day",
+      "max_items": 5,
+      "enabled": true
+    },
+    {
+      "name": "r/comfyui",
+      "category": "design",
+      "type": "rss",
+      "url": "https://www.reddit.com/r/comfyui/top/.rss?t=day",
+      "max_items": 5,
+      "enabled": true
+    },
+    {
+      "name": "r/midjourney",
+      "category": "design",
+      "type": "rss",
+      "url": "https://www.reddit.com/r/midjourney/top/.rss?t=day",
+      "max_items": 5,
+      "enabled": true
+    },
+    {
+      "name": "Creative Bloq AI",
+      "category": "design",
+      "type": "rss",
+      "url": "https://www.creativebloq.com/feeds/tag/artificial-intelligence",
+      "max_items": 3,
+      "enabled": true
+    },
+    {
+      "name": "OpenAI News",
+      "category": "llm",
+      "type": "rss",
+      "url": "https://openai.com/news/rss.xml",
+      "max_items": 3,
+      "enabled": true
+    },
+    {
+      "name": "Google DeepMind",
+      "category": "llm",
+      "type": "rss",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "max_items": 3,
+      "enabled": true
+    },
+    {
+      "name": "The Decoder",
+      "category": "llm",
+      "type": "rss",
+      "url": "https://the-decoder.com/feed/",
+      "max_items": 5,
+      "enabled": true
+    },
+    {
+      "name": "Simon Willison",
+      "category": "llm",
+      "type": "rss",
+      "url": "https://simonwillison.net/atom/everything/",
+      "max_items": 3,
+      "enabled": true
+    },
+    {
+      "name": "量子位 QbitAI",
+      "category": "llm",
+      "type": "rss",
+      "url": "https://www.qbitai.com/feed",
+      "max_items": 5,
+      "enabled": true
+    },
+    {
+      "name": "TechCrunch AI",
+      "category": "llm",
+      "type": "rss",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "max_items": 3,
+      "enabled": true
+    },
+    {
+      "name": "AI타임스",
+      "category": "llm",
+      "type": "rss",
+      "url": "https://www.aitimes.com/rss/allArticle.xml",
+      "max_items": 5,
+      "enabled": true
+    },
+    {
+      "name": "HuggingNews",
+      "category": "llm",
+      "type": "huggingnews",
+      "max_items": 5,
+      "enabled": true
+    },
+    {
+      "name": "ComfyUI 릴리스",
+      "category": "tools",
+      "type": "rss",
+      "url": "https://github.com/comfyanonymous/ComfyUI/releases.atom",
+      "max_items": 3,
+      "enabled": true
+    },
+    {
+      "name": "ComfyUI-Manager 릴리스",
+      "category": "tools",
+      "type": "rss",
+      "url": "https://github.com/Comfy-Org/ComfyUI-Manager/releases.atom",
+      "max_items": 2,
+      "enabled": true
+    },
+    {
+      "name": "ComfyUI 블로그",
+      "category": "tools",
+      "type": "rss",
+      "url": "https://blog.comfy.org/feed.xml",
+      "max_items": 3,
+      "enabled": true
+    },
+    {
+      "name": "HF 인기 이미지모델",
+      "category": "tools",
+      "type": "hf_models",
+      "pipeline_tag": "text-to-image",
+      "limit": 10,
+      "max_items": 5,
+      "enabled": true
+    },
+    {
+      "name": "HF 인기 영상모델",
+      "category": "tools",
+      "type": "hf_models",
+      "pipeline_tag": "image-to-video",
+      "limit": 10,
+      "max_items": 3,
+      "enabled": true
+    },
+    {
+      "name": "HF Daily Papers",
+      "category": "tools",
+      "type": "hf_papers",
+      "limit": 10,
+      "max_items": 5,
+      "enabled": true
+    },
+    {
+      "name": "GitHub ComfyUI 인기레포",
+      "category": "tools",
+      "type": "github_search",
+      "query": "comfyui",
+      "days": 30,
+      "limit": 10,
+      "max_items": 5,
+      "enabled": true
+    },
+    {
+      "name": "Hugging Face Blog",
+      "category": "tools",
+      "type": "rss",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "max_items": 3,
+      "enabled": true
+    }
+  ]
+}

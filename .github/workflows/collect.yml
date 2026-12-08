@@ -1,0 +1,50 @@
+name: collect
+
+# 2시간마다 소스를 훑어 state.json 의 pending 큐에 쌓기만 한다.
+# 발송은 하지 않는다 — Claude routine 이 하루 한 번 큐레이션하고 publish 가 보낸다.
+# 2시간 간격인 이유: 매시간이면 private 레포 Actions 무료 한도(2000분/월)에 근접한다.
+on:
+  schedule:
+    - cron: '23 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# state.json 을 건드리는 워크플로끼리 동시에 돌지 않게 한다.
+concurrency:
+  group: ai-news-bot-state
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Collect into pending queue
+        env:
+          # GitHub 검색 API rate limit 을 60/h -> 5000/h 로 올린다.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python fetch_and_send.py --collect
+
+      - name: Commit state
+        run: |
+          if [ -z "$(git status --porcelain state.json)" ]; then
+            echo "state 변경 없음"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state.json
+          git commit -m "chore(state): 수집 [skip ci]"
+          for i in 1 2 3; do
+            git push && exit 0
+            echo "push 실패 — rebase 후 재시도 ($i/3)"
+            git pull --rebase --autostash origin main || exit 1
+          done
+          exit 1
